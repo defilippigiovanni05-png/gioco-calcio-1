@@ -164,3 +164,37 @@ const SPONSORS = [
   { at: 80, n: 'Aurum Moda', w: 45000 },
   { at: 92, n: 'GlobalTech Mobile', w: 120000 }
 ];
+
+// ===== AGGIUNTE (in coda, per non spostare le squadre dei vecchi salvataggi) =====
+const EXTRA_GROUPS = [['Italia', 3, 'Grosseto|Siena|Prato|Pistoiese|Lucchese|Seravezza Pozzi|Ghiviborgo|Sangiovannese|Poggibonsi|Aglianese|Tau Altopascio|San Donato Tavarnelle|Montevarchi|Figline|Fezzanese|Follonica Gavorrano|Sansepolcro|Terranuova Traiana']];
+const REG_TOWNS = {
+  Liguria: 'Sestri Levante|Rapallo|Chiavari|Santa Margherita|Camogli|Recco|Sori|Bogliasco|Nervi|Quinto|Sampierdarena|Sestri Ponente|Pegli|Voltri|Arenzano|Cogoleto|Varazze|Celle Ligure|Albisola|Savona|Quiliano|Finale Ligure|Pietra Ligure|Loano|Borghetto|Albenga|Alassio|Andora|Diano Marina|Taggia|Ospedaletti|Bordighera|Vallecrosia|Ventimiglia|Camporosso|Sarzana|Lerici|Arcola|Santo Stefano Magra|Follo|Levanto|Bolano|Ceparana|Busalla|Ronco Scrivia|Campomorone|Ceranesi|Serra Riccò|Sant\'Olcese|Mignanego|Masone|Rossiglione|Campo Ligure|Carcare|Millesimo|Altare|Cengio|Calizzano|Borgio Verezzi|Ceriale|Toirano|Pontedassio|Pieve di Teco|Badalucco|Arma di Taggia|Riva Ligure|Moneglia|Deiva Marina|Casarza Ligure|Cicagna|Uscio|Torriglia|Montoggio|Rivarolo|Bolzaneto|Pontedecimo|Molassana|Struppa|San Fruttuoso|Marassi|Albaro|Sturla|Cornigliano|Multedo|Prà|Lavagna'.split('|'),
+  Toscana: 'Massa|Viareggio|Pietrasanta|Forte dei Marmi|Camaiore|Querceta|Capannori|Porcari|Montecatini|Pescia|Monsummano|Quarrata|Sesto Fiorentino|Calenzano|Campi Bisenzio|Signa|Lastra a Signa|Scandicci|Bagno a Ripoli|Fiesole|Pontassieve|Rufina|Incisa|Reggello|Bucine|Cortona|Castiglion Fiorentino|Foiano|Sinalunga|Montepulciano|Chiusi|Colle Val d\'Elsa|San Gimignano|Certaldo|Castelfiorentino|Vinci|Cerreto Guidi|Fucecchio|Santa Croce|San Miniato|Ponsacco|Cascina|Calcinaia|Bientina|Vicopisano|San Giuliano Terme|Vecchiano|Rosignano|Cecina|Castagneto|Donoratico|Piombino|Venturina|San Vincenzo|Massa Marittima|Orbetello|Albinia|Porto Santo Stefano|Manciano|Pitigliano|Castel del Piano|Arcidosso|Abbadia San Salvatore|Montalcino|Asciano|Rapolano|Bibbiena|Poppi|Pratovecchio|Anghiari|Lucignano|Barga|Castelnuovo Garfagnana|Fivizzano|Aulla|Pontremoli|Borgo San Lorenzo|Scarperia|Firenzuola|Impruneta|Greve in Chianti|Larciano|Lamporecchio|Carrara'.split('|')
+};
+const REG_TIERS = [['Eccellenza', 34, 42], ['Promozione', 29, 37], ['Prima Categoria', 25, 33], ['Seconda Categoria', 21, 29], ['Terza Categoria', 17, 25]];
+const REG_PREFIX = ['ASD ', 'US ', 'Pol. ', 'Atletico ', 'Virtus ', 'Olimpia ', 'FC ', 'Sporting ', 'Real ', '', '', ''];
+const REG_SUFFIX = ['', '', '', ' Calcio', ' 1920', ' 1946', ' Sport', ' United'];
+const PRIMAVERA = ['Inter', 'Juventus', 'Roma', 'Milan', 'Atalanta', 'Fiorentina', 'Lazio', 'Torino', 'Genoa', 'Sassuolo', 'Empoli', 'Bologna', 'Lecce', 'Cagliari', 'Udinese', 'Verona', 'Monza', 'Frosinone', 'Sampdoria', 'Napoli'];
+// rose: i calciatori più noti (aggiornati circa al 2025-26)
+const REAL_PLAYERS = {
+  'Inter': ['Lautaro Martínez', 'Marcus Thuram', 'Ange-Yoan Bonny'], 'Napoli': ['Rasmus Højlund', 'Scott McTominay', 'Romelu Lukaku'], 'Milan': ['Christian Pulisic', 'Rafael Leão', 'Santiago Giménez'],
+  'Juventus': ['Dušan Vlahović', 'Jonathan David', 'Kenan Yıldız'], 'Atalanta': ['Gianluca Scamacca', 'Ademola Lookman', 'Nikola Krstović'], 'Roma': ['Artem Dovbyk', 'Evan Ferguson', 'Matías Soulé'],
+  'Lazio': ['Taty Castellanos', 'Mattia Zaccagni', 'Gustav Isaksen'], 'Fiorentina': ['Moise Kean', 'Edin Džeko', 'Albert Guðmundsson'], 'Bologna': ['Riccardo Orsolini', 'Santiago Castro', 'Thijs Dallinga'],
+  'Como': ['Nico Paz', 'Álvaro Morata', 'Assane Diao'], 'Torino': ['Duván Zapata', 'Giovanni Simeone', 'Che Adams'], 'Udinese': ['Keinan Davis', 'Nicolò Zaniolo', 'Iker Bravo'],
+  'Genoa': ['Lorenzo Colombo', 'Vitinha', 'Junior Messias'], 'Sassuolo': ['Domenico Berardi', 'Andrea Pinamonti', 'Armand Laurienté'], 'Cagliari': ['Sebastiano Esposito', 'Gianluca Gaetano', 'Leonardo Pavoletti'],
+  'Lecce': ['Nikola Štulić', 'Lameck Banda', 'Riccardo Sottil'], 'Parma': ['Mateo Pellegrino', 'Patrick Cutrone', 'Adrián Bernabé'], 'Verona': ['Giovane', 'Amin Sarr', 'Gift Orban'],
+  'Cremonese': ['Jamie Vardy', 'Federico Bonazzoli', 'Antonio Sanabria'], 'Pisa': ['M\'Bala Nzola', 'Stefano Moreo', 'Henrik Meister'],
+  'Palermo': ['Joel Pohjanpalo', 'Filippo Palumbo', 'Jacopo Segre'], 'Monza': ['Dany Mota', 'Andrea Petagna', 'Patrick Ciurria'], 'Venezia': ['John Yeboah', 'Andrea Adorante', 'Issa Doumbia'], 'Sampdoria': ['Massimo Coda', 'Nicola Pozzi', 'Matteo Ricci'], 'Empoli': ['Stiven Shpendi', 'Nicholas Pierini', 'Luca Lipani'],
+  'Liverpool': ['Mohamed Salah', 'Alexander Isak', 'Hugo Ekitiké'], 'Arsenal': ['Viktor Gyökeres', 'Bukayo Saka', 'Kai Havertz'], 'Manchester City': ['Erling Haaland', 'Omar Marmoush', 'Phil Foden'],
+  'Chelsea': ['Cole Palmer', 'João Pedro', 'Liam Delap'], 'Manchester United': ['Bryan Mbeumo', 'Matheus Cunha', 'Benjamin Šeško'], 'Tottenham': ['Richarlison', 'Mohammed Kudus', 'Dominic Solanke'],
+  'Newcastle': ['Nick Woltemade', 'Anthony Gordon', 'Yoane Wissa'], 'Aston Villa': ['Ollie Watkins', 'Morgan Rogers', 'Donyell Malen'],
+  'Real Madrid': ['Kylian Mbappé', 'Vinícius Júnior', 'Jude Bellingham'], 'Barcellona': ['Robert Lewandowski', 'Lamine Yamal', 'Raphinha'], 'Atlético Madrid': ['Julián Álvarez', 'Alexander Sørloth', 'Antoine Griezmann'],
+  'Athletic Club': ['Nico Williams', 'Oihan Sancet', 'Gorka Guruzeta'], 'Villarreal': ['Gerard Moreno', 'Georges Mikautadze', 'Ayoze Pérez'], 'Real Betis': ['Cucho Hernández', 'Antony', 'Isco'], 'Real Sociedad': ['Mikel Oyarzabal', 'Takefusa Kubo', 'Orri Óskarsson'],
+  'Bayern Monaco': ['Harry Kane', 'Michael Olise', 'Luis Díaz'], 'Borussia Dortmund': ['Serhou Guirassy', 'Karim Adeyemi', 'Maximilian Beier'], 'Bayer Leverkusen': ['Patrik Schick', 'Christian Kofane', 'Alejandro Grimaldo'],
+  'RB Lipsia': ['Christoph Baumgartner', 'Yan Diomande', 'Rômulo'], 'Eintracht Francoforte': ['Jonathan Burkardt', 'Can Uzun', 'Ritsu Dōan'], 'Stoccarda': ['Deniz Undav', 'Ermedin Demirović', 'Chris Führich'],
+  'Paris Saint-Germain': ['Ousmane Dembélé', 'Khvicha Kvaratskhelia', 'Bradley Barcola'], 'Marsiglia': ['Mason Greenwood', 'Pierre-Emerick Aubameyang', 'Igor Paixão'], 'Monaco': ['Folarin Balogun', 'Ansu Fati', 'Takumi Minamino'],
+  'Benfica': ['Vangelis Pavlidis', 'Fredrik Aursnes', 'Richard Ríos'], 'Sporting CP': ['Luis Suárez', 'Francisco Trincão', 'Pedro Gonçalves'], 'Porto': ['Samu Aghehowa', 'William Gomes', 'Rodrigo Mora'],
+  'Al Nassr': ['Cristiano Ronaldo', 'João Félix', 'Sadio Mané'], 'Al Hilal': ['Darwin Núñez', 'Malcom', 'Rúben Neves'], 'Al Ittihad': ['Karim Benzema', 'Moussa Diaby', 'Steven Bergwijn'],
+  'Inter Miami': ['Lionel Messi', 'Luis Suárez', 'Rodrigo De Paul'], 'Galatasaray': ['Victor Osimhen', 'Mauro Icardi', 'Barış Alper Yılmaz'], 'Fenerbahçe': ['Youssef En-Nesyri', 'Kerem Aktürkoğlu', 'Marco Asensio'],
+  'Flamengo': ['Pedro', 'Giorgian de Arrascaeta', 'Bruno Henrique'], 'Boca Juniors': ['Edinson Cavani', 'Miguel Merentiel', 'Exequiel Zeballos'], 'River Plate': ['Maximiliano Salas', 'Sebastián Driussi', 'Facundo Colidio']
+};

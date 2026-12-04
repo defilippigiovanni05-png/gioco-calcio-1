@@ -112,18 +112,7 @@ function renderCreate() {
     <div class="card">${keys.map(k => `<div class="statrow"><span>${SNAME[k]}</span><button class="pm" onclick="crAdd('${k}',-1)">−</button><b>${st[k]}</b><button class="pm" onclick="crAdd('${k}',1)">+</button></div>`).join('')}</div>
     <p class="mut small">Massimo +7 per caratteristica. Migliorerai giocando, allenandoti e andando in palestra.</p>`;
   }
-  if (c.step === 4) {
-    if (!c.offers) {
-      newCareer({ nome: c.nome || 'Marco', cognome: c.cognome || 'Rossi', nat: c.nat, ruolo: c.ruolo, stile: c.stile, num: c.num, look: c.look, st: crStats() });
-      const dIds = S.teams.filter(t => t.c === 'Italia' && S.tg[t.id] && S.tg[t.id].startsWith('Italia|3')).map(t => t.id);
-      c.dIds = dIds; c.offers = shuffle(dIds.slice().sort((a, b) => T(a).s - T(b).s).slice(0, 14)).slice(0, 3).map(id => firstOffer(id)); c.S = S;
-    } else S = c.S;
-    const keep = S; S = null;
-    h += `<div class="card lino"><div class="linoav">🧔🏻</div><div><b>Lino</b> · il tuo procuratore<p>"Uè ${esc(c.nome || 'campió')}! Je so’ Lino, ’o procuratore tuojo. Da mo’ ’e fatte tuoje ’e curo io. Aggio parlato cu tre società ’e Serie D ca te vonno. Scigli tu, po’ a fine stagione te porto ’e offerte overe."</p></div></div>
-    ${c.offers.map((o, i) => { S = keep; const t = T(o.club), li = leagueOf(o.club); const x = offerCard(o, `<button class="btn" onclick="crSign(${i})">Firma</button>`, t, li); S = null; return x; }).join('')}
-    <button class="btn ghost" onclick="crPickOther()">Scegli un\u2019altra squadra di Serie D</button>`;
-    S = null;
-  }
+  if (c.step === 4) h += crStep4();
   h += `<div class="row navrow">${c.step > 0 ? `<button class="btn ghost" onclick="crStep(-1)">Indietro</button>` : `<button class="btn ghost" onclick="UI.cr=null;render()">Annulla</button>`}${c.step < 4 ? `<button class="btn" onclick="crStep(1)">Avanti</button>` : ''}</div></div>`;
   if (UI.sheet) h += `<div class="shade" onclick="UI.sheet=null;render()"></div><div class="sheet">${UI.sheet()}</div>`;
   return h;
@@ -267,7 +256,7 @@ function renderTables() {
   if (UI.tt === 'lg') {
     const ki = keyInfo(se.key); const order = sortTable(se.tab); const n = order.length;
     const tiers = CLUBS[ki.c].tiers; const hasUp = ki.t > 0, hasDown = ki.t < tiers.length - 1;
-    h += `<div class="card"><div class="lbl">${esc(ki.name)}</div>${tableHTML(order, se.tab, se.club, i => (hasUp && i < (tiers[ki.t].groups.length > 1 ? 1 : 3)) ? 'up' : (hasDown && i >= n - (tiers[ki.t + 1].groups.length > 1 ? (tiers[ki.t + 1].groups.length / tiers[ki.t].groups.length) : (n >= 18 ? 3 : 2))) ? 'down' : '')}</div>`;
+    h += `<div class="card"><div class="lbl">${esc(ki.name)}</div>${tableHTML(order, se.tab, se.club, i => zoneCls(se.key, i, n))}${zoneLegend(se.key)}</div>`;
   }
   if (UI.tt === 'cup') { const c = se.cup; h += `<div class="card"><div class="lbl">${esc(c.name)}</div><p>${c.won ? '🏆 Vinta!' : c.out ? '❌ Eliminati' : '✅ In corsa · prossimo turno: ' + cupRoundName(c.alive.length)}</p><p class="mut small">Squadre ancora in gara: ${c.alive.length}</p><div class="chips">${c.alive.map(id => `<span class="chip ${id === se.club ? 'on' : ''}">${esc(T(id).n)}</span>`).join('')}</div></div>`; }
   if (UI.tt === 'eu') { const c = se.cont; if (!c) h += `<div class="card"><p class="mut">Quest\u2019anno la tua squadra non gioca coppe internazionali. Si qualificano le prime della massima serie.</p></div>`; else { h += `<div class="card"><div class="lbl">${esc(c.name)} · Girone</div>${tableHTML(sortTable(c.tab), c.tab, se.club, i => i < 2 ? 'up' : '')}<p>${c.won ? '🏆 Campioni!' : c.out ? '❌ Eliminati' : c.ko >= 0 ? '✅ Fase a eliminazione: ' + KO_NAMES[c.ko] : 'Fase a gironi, giornata ' + (c.md + 1) + ' di 6'}</p></div>`; } }
@@ -276,10 +265,10 @@ function renderTables() {
     h += `<div class="card"><div class="row">${badge('', 46, nat.f)}<div class="grow"><b class="lg">${esc(nat.n)}</b><div class="mut small">${nat.c} · forza ${nat.s}</div></div></div><div class="kv"><span>Maggiore</span><b>${nat.s - 6}+ di valutazione</b></div><div class="kv"><span>Under 21 (fino a 20 anni)</span><b>${nat.s - 19}+</b></div><div class="kv"><span>Under 19 (fino a 18 anni)</span><b>${nat.s - 27}+</b></div><div class="kv"><span>Tu oggi</span><b>${ovr()} · ${natLevel().lvl ? 'convocabile: ' + natLevel().name : 'non convocabile'}</b></div><div class="kv"><span>Giovanili</span><b>${S.p.capsY || 0} presenze · ${S.p.goalsY || 0} gol</b></div><div class="kv"><span>Presenze / gol</span><b>${S.p.caps} / ${S.p.natGoals}</b></div><div class="kv"><span>Competizione in corso</span><b>${esc(se.nq.label)}</b></div>${se.nq.max ? `<div class="kv"><span>Punti nelle qualificazioni</span><b>${se.nq.pts} su ${se.nq.max}</b></div>` : ''}<div class="kv"><span>Torneo a fine stagione</span><b>${tq ? esc(tq.name) : 'nessuno'}</b></div></div>`;
   }
   if (UI.tt === 'world') {
-    const countries = Object.keys(CLUBS);
+    const countries = Object.keys(CLUBS).filter(c => S.G[c + '|0|0']);
     if (!UI.world) UI.world = { c: T(se.club).c, k: null };
     const w = UI.world; const C = CLUBS[w.c];
-    const keys = []; C.tiers.forEach((t, ti) => t.groups.forEach((_, g) => keys.push(w.c + '|' + ti + '|' + g)));
+    const keys = []; C.tiers.forEach((t, ti) => t.groups.forEach((_, g) => { if (S.G[w.c + '|' + ti + '|' + g]) keys.push(w.c + '|' + ti + '|' + g); }));
     if (!w.k || !keys.includes(w.k)) w.k = keys[0];
     const order = S.last[w.k] || S.G[w.k]; const cur = S.G[w.k];
     h += `<div class="card"><select onchange="UI.world.c=this.value;UI.world.k=null;render()">${countries.map(c => `<option ${c === w.c ? 'selected' : ''} value="${esc(c)}">${NATMAP[c] ? NATMAP[c].f : ''} ${esc(c)}</option>`).join('')}</select>
