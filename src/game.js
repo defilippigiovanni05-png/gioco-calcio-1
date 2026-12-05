@@ -224,7 +224,7 @@ function endSeason() {
       const opp = [];
       while (opp.length < 3) { const x = weightedPick(pool.filter(z => !opp.includes(z)), z => Math.pow(Math.max(1, z.s - 35), opp.length === 0 ? 3 : 1.5)); opp.push(x); }
       const teams = [nat].concat(opp).map(x => ({ n: x.n, s: x.s, f: x.f }));
-      S.tour = { name: tq.name, teams, tab: [0, 1, 2, 3].map(() => ({ p: 0, pts: 0, gf: 0, ga: 0 })), md: 0, ko: -1, out: false, won: false, pool: pool.map(x => ({ n: x.n, s: x.s, f: x.f })), used: opp.map(x => x.n), called: ovr() >= nat.s - 6 && p.inj <= 0 };
+      S.tour = { name: tq.name, teams, tab: [0, 1, 2, 3].map(() => ({ p: 0, pts: 0, gf: 0, ga: 0 })), md: 0, ko: -1, out: false, won: false, pool: pool.map(x => ({ n: x.n, s: x.s, f: x.f })), used: opp.map(x => x.n), called: ovr() >= nat.s - 6 && p.inj <= 2 };
       sum.tour = tq.name;
     } else sum.tourMiss = tq.name;
   }
