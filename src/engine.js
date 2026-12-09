@@ -257,12 +257,13 @@ const CH = {
     ['Cross dalla fascia destra: sei al centro dell’area con un difensore alle spalle.', [['Colpo di testa', 'frz', 2, 'goal'], ['Stop di petto e tiro', 'tir', 4, 'goal'], ['Sponda per il compagno', 'pas', -2, 'assist']]],
     ['Contropiede! Sei lanciato a tu per tu con il portiere.', [['Tiro piazzato', 'pre', -2, 'goal'], ['Dribbling sul portiere', 'dri', 2, 'goal'], ['Pallonetto', 'tec', 5, 'goal']]],
     ['Ricevi palla al limite dell’area, spalle alla porta, marcato stretto.', [['Girata al volo', 'tec', 6, 'goal'], ['Scarico al centrocampista', 'pas', -4, 'assist'], ['Punti l’uomo', 'dri', 3, 'goal']]],
-    ['Rigore per la tua squadra! Vai tu sul dischetto.', [['Angolino basso', 'pre', -5, 'goal'], ['Centrale di potenza', 'frz', -3, 'goal'], ['Cucchiaio', 'tec', 3, 'goal']]],
+    ['Rigore per la tua squadra! Vai tu sul dischetto.', [['Tiro a sinistra', 'pre', -5, 'pen', 'L'], ['Tiro centrale', 'frz', -5, 'pen', 'C'], ['Tiro a destra', 'pre', -5, 'pen', 'R']]],
     ['Palla persa dalla difesa avversaria, sei in corsa sulla sinistra.', [['Accentrati e tira', 'tir', 3, 'goal'], ['Cross basso in mezzo', 'pas', 0, 'assist'], ['Scatto sul fondo', 'vel', 1, 'assist']]],
     ['Filtrante del compagno: sei in posizione dubbia, c’è il portiere in uscita.', [['Tiro di prima', 'pre', 2, 'goal'], ['Dribbling secco', 'dri', 3, 'goal'], ['Allunga in velocità', 'acc', 2, 'goal']]]
   ],
   ATT_D: [['Il difensore avversario imposta con calma: puoi pressarlo.', [['Pressing aggressivo', 'vel', 0, 'steal'], ['Chiudi la linea di passaggio', 'dif', 2, 'steal'], ['Lascia stare e rifiata', 'frz', -10, 'keep']]]],
   CEN_A: [
+    ['Rigore per la tua squadra! Tocca a te calciarlo.', [['Tiro a sinistra', 'pre', -4, 'pen', 'L'], ['Tiro centrale', 'frz', -4, 'pen', 'C'], ['Tiro a destra', 'pre', -4, 'pen', 'R']]],
     ['Hai spazio a centrocampo, la punta attacca la profondità.', [['Filtrante', 'pas', 0, 'assist'], ['Tiro da fuori', 'tir', 6, 'goal'], ['Conduzione palla al piede', 'dri', 2, 'assist']]],
     ['Punizione dal limite dell’area, la barriera è a nove metri.', [['Tiro a giro', 'pre', 3, 'goal'], ['Botta di potenza', 'frz', 5, 'goal'], ['Schema sul secondo palo', 'pas', 0, 'assist']]],
     ['Inserimento centrale: la palla arriva sul dischetto.', [['Piattone di prima', 'tir', 1, 'goal'], ['Controllo e tiro', 'dri', 3, 'goal'], ['Servi il compagno libero', 'pas', -1, 'assist']]],
