@@ -22,7 +22,7 @@ function simRun() {
       resolveChance(R() < pf, q);
     }
   }
-  if (m.ctx.ko && m.gu === m.gt) m.penWin = R() < clamp(.5 + (m.sUs - m.sThem) / 100, .1, .9);
+  if (m.ctx.ko && m.gu + (m.ctx.agg || 0) === m.gt) m.penWin = R() < clamp(.5 + (m.sUs - m.sThem) / 100, .1, .9);
   endMatch(); simFinish();
 }
 function simFinish() {

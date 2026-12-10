@@ -107,7 +107,7 @@ function applyMatch(ctx, r) {
 function simCtx(ctx) {
   const [a, b] = simScore(ctx.home ? ctx.us.s : ctx.them.s, ctx.home ? ctx.them.s : ctx.us.s, !ctx.neutral);
   const gu = ctx.home ? a : b, gt = ctx.home ? b : a; let penWin;
-  if (ctx.ko && gu === gt) penWin = R() < .5 + (ctx.us.s - ctx.them.s) / 100;
+  if (ctx.ko && gu + (ctx.agg || 0) === gt) penWin = R() < .5 + (ctx.us.s - ctx.them.s) / 100;
   return { gu, gt, penWin, played: false, goals: 0, assists: 0, saves: 0, v: 0 };
 }
 

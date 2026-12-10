@@ -30,7 +30,7 @@ function runClock() {
       else if (e.t === 'gT') { m.gt++; m.feed.unshift(`${e.m}' 😖 Gol ${esc(m.ctx.them.n)}.`); }
       else if (e.t === 'ch' && !m.red) { m.state = 'chance'; m.cur = e.c; m.curMin = e.m; clearInterval(CLK); renderMatch(); return; }
     }
-    if (m.min >= 90) { clearInterval(CLK); m.feed.unshift("90' 🏁 Fischio finale."); if (m.ctx.ko && m.gu === m.gt) { m.state = 'pens'; renderMatch(); } else endMatch(); return; }
+    if (m.min >= 90) { clearInterval(CLK); m.feed.unshift("90' 🏁 Fischio finale."); if (m.ctx.ko && m.gu + (m.ctx.agg || 0) === m.gt) { m.state = 'pens'; renderMatch(); } else endMatch(); return; }
     updClock();
   }, 55);
 }
