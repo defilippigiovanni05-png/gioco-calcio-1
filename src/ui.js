@@ -47,7 +47,7 @@ function render() {
   if (S.phase === 'summary') { app.innerHTML = renderSummary() + sh; return; }
   if (S.phase === 'tour') { app.innerHTML = renderTour() + sh; return; }
   if (S.phase === 'offers') { app.innerHTML = renderOffers() + sh; return; }
-  igInit(); let body; try { body = ({ home: renderHome, city: renderCity, insta: () => renderInsta(), career: () => renderCareer() + renderProfile(), tables: renderTables }[UI.tab] || renderHome)(); } catch (err) { console.error(err); body = renderHeader() + '<div class="card"><p class="mut">Caricamento…</p></div>'; }
+  igInit(); let body; try { body = ({ home: renderHome, city: renderCity, insta: () => renderInsta(), career: () => renderCareer() + renderProfile(), tables: renderTables }[UI.tab] || renderHome)(); } catch (err) { console.error(err); let hd = ''; try { hd = renderHeader(); } catch (e2) { } body = hd + '<div class="card center"><p class="mut small">Questa schermata ha un problema: ' + esc(String(err.message).slice(0, 120)) + '</p><button class="btn" onclick="rescue()">Sblocca e continua</button></div>'; }
   app.innerHTML = `<div class="scroll">${body}</div>${renderNav()}${sh}`;
   if (S.flags.popup) { const pp = S.flags.popup; S.flags.popup = null; save(); openSheet(() => `<h3>${pp.t}</h3><p class="mut">${pp.b}</p><button class="btn" onclick="closeSheet()">Ho capito</button>`); }
 }
